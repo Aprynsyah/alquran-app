@@ -1,0 +1,201 @@
+/* --- Global & Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+:root {
+  --background-color: #0c151f;
+  --card-bg-color: #1a232f;
+  --text-color: #e2e8f0;
+  --accent-color: #6ee7b7; /* A calming teal */
+  --border-color: #2d3748;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* --- Container & Layout --- */
+.surah-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* --- Loading & Error States --- */
+.loading-container, .error-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.loading-text, .error-text {
+  margin-top: 15px;
+  color: var(--text-color);
+}
+
+.spinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+.back-link-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.back-link-button:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Header --- */
+.detail-header {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.header-links {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.back-link {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-5px);
+  color: var(--accent-color);
+}
+
+.surah-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 5px;
+}
+
+.surah-subtitle {
+  display: block;
+  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  font-weight: 400;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.surah-meta {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+/* --- Verses List --- */
+.verses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.verse-card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.verse-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.verse-number {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.verse-card:hover .verse-number {
+  transform: scale(1.1);
+}
+
+.verse-content {
+  flex-grow: 1;
+}
+
+.verse-text-arabic {
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  text-align: right;
+  line-height: 1.8;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.verse-translation-block {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.verse-text-latin {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  margin: 0;
+}
+
+.verse-text-indonesia {
+  font-size: 1rem;
+  color: var(--text-color);
+  margin-top: 10px;
+}

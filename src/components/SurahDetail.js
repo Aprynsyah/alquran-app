@@ -1,50 +1,77 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
+import './SurahDetail.css';
 
 const SurahDetail = () => {
   const [surah, setSurah] = useState(null);
   const [verses, setVerses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const { surahNumber } = useParams();
 
   useEffect(() => {
+    setIsLoading(true);
     axios
       .get(`https://equran.id/api/v2/surat/${surahNumber}`)
       .then((response) => {
         setSurah(response.data.data);
         setVerses(response.data.data.ayat);
+        setIsLoading(false);
       })
-      .catch((error) => console.error('Error fetching surah details:', error));
+      .catch((error) => {
+        console.error('Error fetching surah details:', error);
+        setSurah(null); // Set surah to null on error to show loading/error state
+        setIsLoading(false);
+      });
   }, [surahNumber]);
 
-  if (!surah) {
-    return <p className="text-center text-white">Loading...</p>;
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+        <p className="loading-text">Memuat...</p>
+      </div>
+    );
+  }
+
+  if (!surah || !surah.nama) {
+    return (
+      <div className="error-container">
+        <p className="error-text">Surah tidak ditemukan atau terjadi kesalahan.</p>
+        <Link to="/surah" className="back-link-button">Kembali ke Daftar Surah</Link>
+      </div>
+    );
   }
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-lg max-w-3xl mx-auto">
-      <div className="flex justify-between items-center">
-        <Link to="/" className="text-blue-600 hover:underline">
-          <i className="fas fa-home text-2xl"></i>
-        </Link>
-        <Link to="/surah" className="text-blue-600 hover:underline">
-          <i className="fas fa-list text-2xl"></i>
-        </Link>
-      </div>
-      <h2 className="text-2xl font-bold text-center mt-4 text-green-800">
-        {surah.namaLatin} ({surah.arti})
-      </h2>
-      <p className="text-center text-sm mt-2 text-gray-600">{surah.tempatTurun}</p>
+    <div className="surah-detail-container">
+      <header className="detail-header">
+        <div className="header-links">
+          <Link to="/surah" className="back-link">
+            <i className="fas fa-arrow-left"></i>
+          </Link>
+        </div>
+        <h1 className="surah-title">
+          {surah.namaLatin}
+          <span className="surah-subtitle">{surah.arti}</span>
+        </h1>
+        <p className="surah-meta">{surah.tempatTurun} • {surah.jumlahAyat} Ayat</p>
+      </header>
 
-      <div className="mt-6 space-y-4">
+      <main className="verses-list">
         {verses.map((verse) => (
-          <div key={verse.nomorAyat} className="p-4 bg-gradient-to-r from-green-100 to-blue-100 rounded-lg shadow-md">
-            <p className="text-right text-xl font-arabic text-green-900">{verse.teksArab}</p>
-            <p className="text-sm italic mt-2 text-gray-700">{verse.teksLatin}</p> {/* Menambahkan teks transliterasi */}
-            <p className="text-sm mt-2 text-gray-800">{verse.teksIndonesia}</p>
+          <div key={verse.nomorAyat} className="verse-card">
+            <span className="verse-number">{verse.nomorAyat}</span>
+            <div className="verse-content">
+              <p className="verse-text-arabic">{verse.teksArab}</p>
+              <div className="verse-translation-block">
+                <p className="verse-text-latin">{verse.teksLatin}</p>
+                <p className="verse-text-indonesia">{verse.teksIndonesia}</p>
+              </div>
+            </div>
           </div>
         ))}
-      </div>
+      </main>
     </div>
   );
 };

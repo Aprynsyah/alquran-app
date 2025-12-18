@@ -1,116 +1,221 @@
-/* Basic Styles */
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+/* --- Global & Variables --- */
+:root {
+    --bg-color: #1C1C1C;
+    --card-bg-color: #2D2D2D;
+    --text-color: #E0E0E0;
+    --accent-color: #5B8FB9;
+    --border-color: #444;
 }
 
-.button {
-  display: inline-block;
-  padding: 12px 24px;
-  background-color: #f6ad55;
-  color: white;
-  font-weight: bold;
-  border-radius: 30px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  text-decoration: none;
-  transition: transform 0.3s, background-color 0.3s;
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
-.button:hover {
-  background-color: #dd6b20;
-  transform: scale(1.05);
+/* --- Main Layout --- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* Marquee Styles */
-.marquee-container {
-  width: 80%;
-  margin: 20px auto;
-  overflow: hidden;
-  background-color: #1A202C;
-  padding: 10px 0;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  position: relative;
+/* --- Header Section --- */
+.app-header {
+    text-align: center;
+    padding: 50px 0;
 }
 
-.marquee {
-  display: inline-block;
-  white-space: nowrap;
-  animation: marquee 10s linear infinite;
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #ECC94B;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+.app-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 5px;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
+.app-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 40px;
 }
 
-/* Card Styles */
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(91, 143, 185, 0.4);
+}
+
+.start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(91, 143, 185, 0.6);
+}
+
+/* --- Content Section --- */
+.content-area {
+    width: 100%;
+}
+
+.card-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+@media (min-width: 900px) {
+    .card-section {
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto;
+    }
+}
+
+.side-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+@media (min-width: 600px) {
+    .side-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 900px) {
+    .side-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Card Styles --- */
 .card {
-  background-color: #1A202C;
-  border-radius: 8px;
-  padding: 1rem;
-  margin: 1rem 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s, box-shadow 0.3s;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
 
-.card h3 {
-  margin-top: 0;
-  color: #ECC94B;
+.card-header {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 25px;
 }
 
-.card p {
-  color: #A0AEC0;
+.card-body {
+    text-align: center;
 }
 
-/* Media Queries */
-@media (min-width: 768px) {
-  .cards-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .card {
-    flex: 1 0 30%;
-    margin: 1rem;
-  }
+/* --- Ayat Card Details --- */
+.ayat-content {
+    text-align: center;
 }
 
-@media (min-width: 768px) {
-  .container {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .card {
-    flex: 1 1 calc(33.333% - 20px);
-    max-width: calc(33.333% - 20px);
-  }
+.ayat-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.8;
+    color: var(--text-color);
+    margin: 20px 0;
 }
 
-@media (min-width: 1024px) {
-  .card h3 {
-    font-size: 1.5rem;
-  }
+.ayat-details {
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+    text-align: left;
+}
 
-  .card p {
-    font-size: 1.125rem;
-  }
+.ayat-translation {
+    font-style: italic;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+.card-link {
+    display: inline-block;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.card-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* --- Side Card Details --- */
+.icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.info-text {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.info-highlight {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin: 5px 0 10px 0;
+}
+
+/* --- Loading State --- */
+.loading-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.spinner {
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--accent-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-container, .card, .start-button {
+    animation: fadeIn 0.8s ease-out;
 }

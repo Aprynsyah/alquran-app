@@ -1,18 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import './SurahList.css'; 
 
 const SurahList = () => {
   const [surahs, setSurahs] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    setIsLoading(true);
     axios
       .get('https://equran.id/api/v2/surat')
       .then((response) => {
         setSurahs(response.data.data);
+        setIsLoading(false);
       })
-      .catch((error) => console.error('Error fetching surahs:', error));
+      .catch((error) => {
+        console.error('Error fetching surahs:', error);
+        setIsLoading(false);
+      });
   }, []);
 
   const handleSearchChange = (e) => {
@@ -24,37 +31,57 @@ const SurahList = () => {
   );
 
   return (
-    <div>
-      <Link to="/" className="text-blue-600 hover:underline">
-        <i className="fas fa-home text-2xl"></i>
-      </Link>
-      <div className="mt-4">
+    <div className="surah-list-container">
+      <header className="page-header">
+        <Link to="/" className="home-link">
+          <i className="fas fa-arrow-left"></i>
+        </Link>
+        <h1 className="page-title">Daftar Surah</h1>
+      </header>
+      
+      <div className="search-bar-container">
         <input
           type="text"
           placeholder="Cari Surah..."
           value={searchTerm}
           onChange={handleSearchChange}
-          className="w-full p-2 mb-4 border border-gray-300 rounded-md"
+          className="search-input"
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <i className="fas fa-search search-icon"></i>
+      </div>
+
+      {isLoading ? (
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <p>Memuat daftar Surah...</p>
+        </div>
+      ) : (
+        <div className="surah-grid">
           {filteredSurahs.map((surah) => (
             <Link
               to={`/surah/${surah.nomor}`}
               key={surah.nomor}
-              className="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
+              className="surah-card"
             >
-              <div className="flex justify-between items-center">
-                <div>
-                  <h2 className="text-lg font-bold text-green-800">{surah.namaLatin}</h2>
-                  <p className="text-sm text-gray-600">{surah.arti}</p>
+              <div className="card-number-bg">{surah.nomor}</div>
+              <div className="card-content">
+                <div className="surah-title-group">
+                  <h2 className="surah-name">{surah.namaLatin}</h2>
+                  <i className="fas fa-quran surah-icon"></i> {/* Icon Al-Qur'an */}
                 </div>
-                <span className="text-green-700 font-bold text-lg">{surah.nomor}</span>
+                <p className="surah-translation">{surah.arti}</p>
+                <div className="surah-info">
+                  <p><i className="fas fa-file-alt info-icon"></i> {surah.jumlahAyat} Ayat</p>
+                  <p>
+                    <i className={`fas ${surah.tempatTurun === 'Mekah' ? 'fa-mosque' : 'fa-kaaba'} info-icon`}></i>
+                    {surah.tempatTurun}
+                  </p>
+                </div>
               </div>
-              <p className="text-xs text-gray-500 mt-4">{surah.jumlahAyat} Ayat</p>
             </Link>
           ))}
         </div>
-      </div>
+      )}
     </div>
   );
 };
